@@ -1,0 +1,11 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+# Never track raw identifiable data or lookup keys
+data/raw/
+*PRIVATE*
+PrelimLearningModelData.csv
+
+/.quarto/
+**/*.quarto_ipynb

@@ -1,0 +1,40 @@
+---
+title: "About"
+---
+
+## Researcher Profile
+
+I a doctoral researcher in Systems Engineering and Manufacturing at the Faculty of Engineering, Universiti Malaya. My research sits at the intersection of **Human Factors**, **Augmented Reality (AR)**, and **Ontology-Driven Machine Learning**, focusing on adaptive digital guidance systems that account for task complexity and operator cognitive workload in complex operational environments.
+
+
+------------------------------------------------------------------------
+
+## About This Repository
+
+This site serves as an open, reproducible statistical companion to the longitudinal laboratory evaluation of an adaptive Multi-Mode AR Digital Work Instruction System (DWIS).
+
+- **Data Privacy:** All participant records (`P01`–`P15`) are de-identified using a randomized lookup key stored strictly offline.
+- **Reproducibility:** All mixed-effects models, visualizations, and planned power/non-parametric extensions are rendered directly from R and Quarto.
+
+------------------------------------------------------------------------
+
+## Selected Publications
+
+- Gan, Z. L., Musa, S. N., & Yap, H. J. (2025). Machine learning on assembly guidance system ontology for manufacturing assembly. *Proceedings of the Institution of Mechanical Engineers, Part B: Journal of Engineering Manufacture*. <https://doi.org/10.1177/09544054251395468>
+- Gan, Z. L., Musa, S. N., & Yap, H. J. (2023). A review of the high-mix, low-volume manufacturing industry. *Applied Sciences*, 13(3), 1687. <https://doi.org/10.3390/app13031687>
+- Gan, Z. L., Musa, S. N., Yap, H. J., Liu, C., & Xu, Y. (2022). A conceptual framework of adaptive AR-based digital guidance system for high-mix low-volume manual assembly. *2022 27th International Conference on Automation and Computing (ICAC)*, 1–5. <https://doi.org/10.1109/ICAC57885.2022.9909408>
+
+------------------------------------------------------------------------
+
+## Technical Stack
+
+- **Statistical & Reproducible Research:** R (`lme4`, `lmerTest`, `ARTool`, `simr`, `tidyverse`), Quarto, Git/GitHub
+- **AI & Knowledge Representation:** Python, Knowledge Graph Embeddings, OWL 2, Protégé, SWRL
+- **Spatial Computing & Prototyping:** C#, Unity3D, Vuforia SDK, Microsoft HoloLens 2
+
+------------------------------------------------------------------------
+
+## Connect
+
+- **GitHub:** [github.com/Zeelng](https://github.com/Zeelng)
+- **ORCID:** [orcid.org/0000-0002-9723-0552](https://orcid.org/0000-0002-9723-0552)

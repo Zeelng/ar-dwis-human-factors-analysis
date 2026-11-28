@@ -1,0 +1,93 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Adaptive AR Work Instructions: Longitudinal Learning & Cognitive Workload",
+    "section": "",
+    "text": "This report reproduces the longitudinal human-factors analysis of a three-session manual assembly experiment comparing three Digital Work Instruction System (DWIS) formats: Digital Manual, Full AR Head-Mounted Display (HMD), and an ontology-guided Multi-Mode format across two electronics assembly tasks (PC and Phone).\nAll analyses use the de-identified dataset (P01–P15, \\(N = 15\\) participants, \\(90\\) total observations) structured in a balanced 5–5–5 counterbalanced design.\n\n\nCode\nlibrary(tidyverse)\nlibrary(lme4)\nlibrary(lmerTest)\nlibrary(broom.mixed)\nlibrary(knitr)\n\ntheme_set(theme_minimal(base_size = 12))\n\nmethod_palette &lt;- c(\n  \"DigitalManual\" = \"#5B6770\",\n  \"HMD\"           = \"#D95F02\",\n  \"MultiMode\"     = \"#1B9E77\"\n)\n\ndf &lt;- read_csv(\"data/processed/LearningModelData.csv\", show_col_types = FALSE) |&gt;\n  mutate(\n    participant = factor(participant),\n    product     = factor(product, levels = c(\"PC\", \"Phone\")),\n    method      = factor(method, levels = c(\"DigitalManual\", \"HMD\", \"MultiMode\")),\n    ln_time     = log(completion_time),\n    ln_session  = log(session)\n  )"
+  },
+  {
+    "objectID": "index.html#overview",
+    "href": "index.html#overview",
+    "title": "Adaptive AR Work Instructions: Longitudinal Learning & Cognitive Workload",
+    "section": "",
+    "text": "This report reproduces the longitudinal human-factors analysis of a three-session manual assembly experiment comparing three Digital Work Instruction System (DWIS) formats: Digital Manual, Full AR Head-Mounted Display (HMD), and an ontology-guided Multi-Mode format across two electronics assembly tasks (PC and Phone).\nAll analyses use the de-identified dataset (P01–P15, \\(N = 15\\) participants, \\(90\\) total observations) structured in a balanced 5–5–5 counterbalanced design.\n\n\nCode\nlibrary(tidyverse)\nlibrary(lme4)\nlibrary(lmerTest)\nlibrary(broom.mixed)\nlibrary(knitr)\n\ntheme_set(theme_minimal(base_size = 12))\n\nmethod_palette &lt;- c(\n  \"DigitalManual\" = \"#5B6770\",\n  \"HMD\"           = \"#D95F02\",\n  \"MultiMode\"     = \"#1B9E77\"\n)\n\ndf &lt;- read_csv(\"data/processed/LearningModelData.csv\", show_col_types = FALSE) |&gt;\n  mutate(\n    participant = factor(participant),\n    product     = factor(product, levels = c(\"PC\", \"Phone\")),\n    method      = factor(method, levels = c(\"DigitalManual\", \"HMD\", \"MultiMode\")),\n    ln_time     = log(completion_time),\n    ln_session  = log(session)\n  )"
+  },
+  {
+    "objectID": "index.html#experimental-design-verification",
+    "href": "index.html#experimental-design-verification",
+    "title": "Adaptive AR Work Instructions: Longitudinal Learning & Cognitive Workload",
+    "section": "1. Experimental Design Verification",
+    "text": "1. Experimental Design Verification\nEach participant completed three repeated sessions on both assembly objects under fixed method–product pairings.\n\n\nCode\ndf |&gt;\n  distinct(participant, product, method) |&gt;\n  pivot_wider(names_from = product, values_from = method) |&gt;\n  count(PC, Phone, name = \"Participants (n)\") |&gt;\n  kable(caption = \"Counterbalanced participant assignment across assembly objects.\")\n\n\n\nCounterbalanced participant assignment across assembly objects.\n\n\nPC\nPhone\nParticipants (n)\n\n\n\n\nDigitalManual\nHMD\n5\n\n\nHMD\nMultiMode\n5\n\n\nMultiMode\nDigitalManual\n5"
+  },
+  {
+    "objectID": "index.html#power-law-learning-curve-model-completion-time",
+    "href": "index.html#power-law-learning-curve-model-completion-time",
+    "title": "Adaptive AR Work Instructions: Longitudinal Learning & Cognitive Workload",
+    "section": "2. Power-Law Learning Curve Model (Completion Time)",
+    "text": "2. Power-Law Learning Curve Model (Completion Time)\nFollowing the power law of practice, \\(T(n) = T_1 \\cdot n^{-b}\\), completion time and session number are log-transformed to linearise the relationship:\n\\[\\ln(T_{ij}) = (\\beta_0 + u_{0i}) + \\beta_1 \\ln(\\text{session}_j) + \\beta_2 \\text{Method}_i + \\beta_3 \\bigl(\\text{Method}_i \\times \\ln(\\text{session}_j)\\bigr) + \\beta_4 \\text{Product}_{ij} + \\varepsilon_{ij}\\]\nwhere DigitalManual and PC serve as reference categories and \\(u_{0i}\\) is a random intercept per participant fitted via REML with Satterthwaite degrees of freedom.\n\n\nCode\nm_time &lt;- lmer(\n  ln_time ~ ln_session * method + product + (1 | participant),\n  data = df,\n  REML = TRUE\n)\n\ntidy(m_time, effects = \"fixed\", conf.int = TRUE) |&gt;\n  select(term, estimate, std.error, df, statistic, p.value, conf.low, conf.high) |&gt;\n  kable(\n    digits = 3,\n    col.names = c(\"Term\", \"Estimate\", \"SE\", \"df\", \"t\", \"p-value\", \"95% CI Low\", \"95% CI High\"),\n    caption = \"Fixed effects of the log-log linear mixed-effects learning-curve model.\"\n  )\n\n\n\nFixed effects of the log-log linear mixed-effects learning-curve model.\n\n\n\n\n\n\n\n\n\n\n\n\nTerm\nEstimate\nSE\ndf\nt\np-value\n95% CI Low\n95% CI High\n\n\n\n\n(Intercept)\n7.049\n0.070\n50.404\n100.441\n0.000\n6.908\n7.189\n\n\nln_session\n-0.099\n0.067\n68.903\n-1.490\n0.141\n-0.232\n0.034\n\n\nmethodHMD\n0.020\n0.074\n71.396\n0.264\n0.793\n-0.128\n0.167\n\n\nmethodMultiMode\n-0.121\n0.074\n71.396\n-1.629\n0.108\n-0.269\n0.027\n\n\nproductPhone\n-1.153\n0.035\n68.903\n-33.044\n0.000\n-1.223\n-1.083\n\n\nln_session:methodHMD\n-0.153\n0.094\n68.903\n-1.626\n0.108\n-0.341\n0.035\n\n\nln_session:methodMultiMode\n-0.096\n0.094\n68.903\n-1.021\n0.311\n-0.284\n0.092\n\n\n\n\n\n\nRecovered Learning Exponents (\\(b\\))\nA larger positive exponent \\(b = -(\\text{session slope})\\) indicates a steeper learning curve and faster procedural skill acquisition.\n\n\nCode\nfe &lt;- fixef(m_time)\n\ntibble(\n  `Instruction Method` = c(\"DigitalManual\", \"HMD\", \"MultiMode\"),\n  `Session Slope (ln scale)` = c(\n    fe[[\"ln_session\"]],\n    fe[[\"ln_session\"]] + fe[[\"ln_session:methodHMD\"]],\n    fe[[\"ln_session\"]] + fe[[\"ln_session:methodMultiMode\"]]\n  )\n) |&gt;\n  mutate(`Learning Exponent (b)` = -`Session Slope (ln scale)`) |&gt;\n  kable(digits = 3, caption = \"Recovered power-law learning exponents by instruction method.\")\n\n\n\nRecovered power-law learning exponents by instruction method.\n\n\nInstruction Method\nSession Slope (ln scale)\nLearning Exponent (b)\n\n\n\n\nDigitalManual\n-0.099\n0.099\n\n\nHMD\n-0.252\n0.252\n\n\nMultiMode\n-0.195\n0.195\n\n\n\n\n\n\n\nObserved Completion-Time Trajectories\n\n\nCode\nsummary_time &lt;- df |&gt;\n  group_by(product, method, session) |&gt;\n  summarise(\n    mean_time = mean(completion_time),\n    se_time   = sd(completion_time) / sqrt(n()),\n    .groups   = \"drop\"\n  )\n\nggplot(df, aes(x = session, y = completion_time, color = method)) +\n  geom_line(\n    aes(group = interaction(participant, method)),\n    alpha = 0.25, linewidth = 0.6\n  ) +\n  geom_ribbon(\n    data = summary_time,\n    aes(\n      x = session,\n      ymin = mean_time - se_time,\n      ymax = mean_time + se_time,\n      fill = method\n    ),\n    inherit.aes = FALSE,\n    alpha = 0.15\n  ) +\n  geom_line(\n    data = summary_time,\n    aes(y = mean_time),\n    linewidth = 1.2\n  ) +\n  geom_point(\n    data = summary_time,\n    aes(y = mean_time),\n    size = 2.6\n  ) +\n  facet_wrap(~ product, scales = \"free_y\") +\n  scale_x_continuous(breaks = 1:3) +\n  scale_color_manual(values = method_palette) +\n  scale_fill_manual(values = method_palette) +\n  labs(\n    title = \"Assembly Completion Time Across Repeated Sessions\",\n    subtitle = \"Bold lines show group means (±1 SE); faint lines show individual participants\",\n    x = \"Session\",\n    y = \"Completion Time (seconds)\",\n    color = \"Instruction Method\",\n    fill = \"Instruction Method\"\n  ) +\n  theme(legend.position = \"bottom\")"
+  },
+  {
+    "objectID": "index.html#longitudinal-perceived-workload-nasa-tlx",
+    "href": "index.html#longitudinal-perceived-workload-nasa-tlx",
+    "title": "Adaptive AR Work Instructions: Longitudinal Learning & Cognitive Workload",
+    "section": "3. Longitudinal Perceived Workload (NASA-TLX)",
+    "text": "3. Longitudinal Perceived Workload (NASA-TLX)\nThe same random-intercept mixed-effects specification is applied to per-session NASA-TLX scores to evaluate baseline cognitive workload and its rate of reduction across practice.\n\n\nCode\nm_tlx &lt;- lmer(\n  nasa_tlx ~ ln_session * method + product + (1 | participant),\n  data = df,\n  REML = TRUE\n)\n\ntidy(m_tlx, effects = \"fixed\", conf.int = TRUE) |&gt;\n  select(term, estimate, std.error, df, statistic, p.value, conf.low, conf.high) |&gt;\n  kable(\n    digits = 3,\n    col.names = c(\"Term\", \"Estimate\", \"SE\", \"df\", \"t\", \"p-value\", \"95% CI Low\", \"95% CI High\"),\n    caption = \"Fixed effects of the linear mixed-effects model for longitudinal NASA-TLX workload.\"\n  )\n\n\n\nFixed effects of the linear mixed-effects model for longitudinal NASA-TLX workload.\n\n\n\n\n\n\n\n\n\n\n\n\nTerm\nEstimate\nSE\ndf\nt\np-value\n95% CI Low\n95% CI High\n\n\n\n\n(Intercept)\n29.116\n1.624\n70.514\n17.927\n0.000\n25.878\n32.355\n\n\nln_session\n-1.904\n1.755\n68.979\n-1.085\n0.282\n-5.406\n1.598\n\n\nmethodHMD\n1.039\n1.937\n73.426\n0.536\n0.593\n-2.822\n4.900\n\n\nmethodMultiMode\n-3.625\n1.937\n73.426\n-1.871\n0.065\n-7.486\n0.235\n\n\nproductPhone\n-4.578\n0.919\n68.979\n-4.979\n0.000\n-6.412\n-2.744\n\n\nln_session:methodHMD\n-1.353\n2.483\n68.979\n-0.545\n0.587\n-6.306\n3.599\n\n\nln_session:methodMultiMode\n-1.690\n2.483\n68.979\n-0.681\n0.498\n-6.643\n3.262\n\n\n\n\n\n\nObserved Workload Trajectories\n\n\nCode\nsummary_tlx &lt;- df |&gt;\n  group_by(product, method, session) |&gt;\n  summarise(\n    mean_tlx = mean(nasa_tlx),\n    se_tlx   = sd(nasa_tlx) / sqrt(n()),\n    .groups  = \"drop\"\n  )\n\nggplot(df, aes(x = session, y = nasa_tlx, color = method)) +\n  geom_line(\n    aes(group = interaction(participant, method)),\n    alpha = 0.25, linewidth = 0.6\n  ) +\n  geom_ribbon(\n    data = summary_tlx,\n    aes(\n      x = session,\n      ymin = mean_tlx - se_tlx,\n      ymax = mean_tlx + se_tlx,\n      fill = method\n    ),\n    inherit.aes = FALSE,\n    alpha = 0.15\n  ) +\n  geom_line(\n    data = summary_tlx,\n    aes(y = mean_tlx),\n    linewidth = 1.2\n  ) +\n  geom_point(\n    data = summary_tlx,\n    aes(y = mean_tlx),\n    size = 2.6\n  ) +\n  facet_wrap(~ product) +\n  scale_x_continuous(breaks = 1:3) +\n  scale_color_manual(values = method_palette) +\n  scale_fill_manual(values = method_palette) +\n  labs(\n    title = \"NASA-TLX Perceived Workload Across Repeated Sessions\",\n    subtitle = \"Bold lines show group means (±1 SE); faint lines show individual participants\",\n    x = \"Session\",\n    y = \"NASA-TLX Score\",\n    color = \"Instruction Method\",\n    fill = \"Instruction Method\"\n  ) +\n  theme(legend.position = \"bottom\")"
+  },
+  {
+    "objectID": "index.html#planned-extensions-week-2",
+    "href": "index.html#planned-extensions-week-2",
+    "title": "Adaptive AR Work Instructions: Longitudinal Learning & Cognitive Workload",
+    "section": "4. Planned Extensions (Week 2)",
+    "text": "4. Planned Extensions (Week 2)\n\nSimulation-based power analysis (simr): Estimate the sample size required to confirm the observed learning-slope interaction effects at \\(80\\%\\) power.\nMultiple-comparison control: Apply Holm-Bonferroni / FDR adjustments and Aligned Rank Transform (ARTool) non-parametric tests to the post-experiment NASA-TLX subscales and usability ratings.\nError-count modelling: Fit a Generalized Linear Mixed-Effects Model (Poisson / Negative Binomial) to discrete step error counts."
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "About this site\n\n1 + 1\n\n[1] 2"
+  },
+  {
+    "objectID": "index.html#planned-extensions",
+    "href": "index.html#planned-extensions",
+    "title": "Adaptive AR Work Instructions: Longitudinal Learning & Cognitive Workload",
+    "section": "4. Planned Extensions",
+    "text": "4. Planned Extensions\n\nSimulation-based power analysis (simr): Estimate the sample size required to confirm the observed learning-slope interaction effects at \\(80\\%\\) power.\nMultiple-comparison control: Apply Holm-Bonferroni / FDR adjustments and Aligned Rank Transform (ARTool) non-parametric tests to the post-experiment NASA-TLX subscales and usability ratings.\nError-count modelling: Fit a Generalized Linear Mixed-Effects Model (Poisson / Negative Binomial) to discrete step error counts."
+  },
+  {
+    "objectID": "about.html#researcher-profile",
+    "href": "about.html#researcher-profile",
+    "title": "About",
+    "section": "",
+    "text": "I a doctoral researcher in Systems Engineering and Manufacturing at the Faculty of Engineering, Universiti Malaya. My research sits at the intersection of Human Factors, Augmented Reality (AR), and Ontology-Driven Machine Learning, focusing on adaptive digital guidance systems that account for task complexity and operator cognitive workload in complex operational environments."
+  },
+  {
+    "objectID": "about.html#about-this-repository",
+    "href": "about.html#about-this-repository",
+    "title": "About",
+    "section": "About This Repository",
+    "text": "About This Repository\nThis site serves as an open, reproducible statistical companion to the longitudinal laboratory evaluation of an adaptive Multi-Mode AR Digital Work Instruction System (DWIS).\n\nData Privacy: All participant records (P01–P15) are de-identified using a randomized lookup key stored strictly offline.\nReproducibility: All mixed-effects models, visualizations, and planned power/non-parametric extensions are rendered directly from R and Quarto."
+  },
+  {
+    "objectID": "about.html#selected-publications",
+    "href": "about.html#selected-publications",
+    "title": "About",
+    "section": "Selected Publications",
+    "text": "Selected Publications\n\nGan, Z. L., Musa, S. N., & Yap, H. J. (2025). Machine learning on assembly guidance system ontology for manufacturing assembly. Proceedings of the Institution of Mechanical Engineers, Part B: Journal of Engineering Manufacture. https://doi.org/10.1177/09544054251395468\nGan, Z. L., Musa, S. N., & Yap, H. J. (2023). A review of the high-mix, low-volume manufacturing industry. Applied Sciences, 13(3), 1687. https://doi.org/10.3390/app13031687\nGan, Z. L., Musa, S. N., Yap, H. J., Liu, C., & Xu, Y. (2022). A conceptual framework of adaptive AR-based digital guidance system for high-mix low-volume manual assembly. 2022 27th International Conference on Automation and Computing (ICAC), 1–5. https://doi.org/10.1109/ICAC57885.2022.9909408"
+  },
+  {
+    "objectID": "about.html#technical-stack",
+    "href": "about.html#technical-stack",
+    "title": "About",
+    "section": "Technical Stack",
+    "text": "Technical Stack\n\nStatistical & Reproducible Research: R (lme4, lmerTest, ARTool, simr, tidyverse), Quarto, Git/GitHub\nAI & Knowledge Representation: Python, Knowledge Graph Embeddings, OWL 2, Protégé, SWRL\nSpatial Computing & Prototyping: C#, Unity3D, Vuforia SDK, Microsoft HoloLens 2"
+  },
+  {
+    "objectID": "about.html#connect",
+    "href": "about.html#connect",
+    "title": "About",
+    "section": "Connect",
+    "text": "Connect\n\nGitHub: github.com/Zeelng\nORCID: orcid.org/0000-0002-9723-0552"
+  }
+]
