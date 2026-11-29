@@ -26,41 +26,6 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-}
 </style>
 
 
@@ -149,8 +114,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#researcher-profile" id="toc-researcher-profile" class="nav-link active" data-scroll-target="#researcher-profile">Researcher Profile</a></li>
+  <li><a href="#about-this-repository" id="toc-about-this-repository" class="nav-link" data-scroll-target="#about-this-repository">About This Repository</a></li>
+  <li><a href="#selected-publications" id="toc-selected-publications" class="nav-link" data-scroll-target="#selected-publications">Selected Publications</a></li>
+  <li><a href="#technical-stack" id="toc-technical-stack" class="nav-link" data-scroll-target="#technical-stack">Technical Stack</a></li>
+  <li><a href="#connect" id="toc-connect" class="nav-link" data-scroll-target="#connect">Connect</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -174,15 +149,47 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>About this site</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="sc">+</span> <span class="dv">1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 2</code></pre>
-</div>
-</div>
+<section id="researcher-profile" class="level2">
+<h2 class="anchored" data-anchor-id="researcher-profile">Researcher Profile</h2>
+<p>I a doctoral researcher in Systems Engineering and Manufacturing at the Faculty of Engineering, Universiti Malaya. My research sits at the intersection of <strong>Human Factors</strong>, <strong>Augmented Reality (AR)</strong>, and <strong>Ontology-Driven Machine Learning</strong>, focusing on adaptive digital guidance systems that account for task complexity and operator cognitive workload in complex operational environments.</p>
+<hr>
+</section>
+<section id="about-this-repository" class="level2">
+<h2 class="anchored" data-anchor-id="about-this-repository">About This Repository</h2>
+<p>This site serves as an open, reproducible statistical companion to the longitudinal laboratory evaluation of an adaptive Multi-Mode AR Digital Work Instruction System (DWIS).</p>
+<ul>
+<li><strong>Data Privacy:</strong> All participant records (<code>P01</code>–<code>P15</code>) are de-identified using a randomized lookup key stored strictly offline.</li>
+<li><strong>Reproducibility:</strong> All mixed-effects models, visualizations, and planned power/non-parametric extensions are rendered directly from R and Quarto.</li>
+</ul>
+<hr>
+</section>
+<section id="selected-publications" class="level2">
+<h2 class="anchored" data-anchor-id="selected-publications">Selected Publications</h2>
+<ul>
+<li>Gan, Z. L., Musa, S. N., &amp; Yap, H. J. (2025). Machine learning on assembly guidance system ontology for manufacturing assembly. <em>Proceedings of the Institution of Mechanical Engineers, Part B: Journal of Engineering Manufacture</em>. <a href="https://doi.org/10.1177/09544054251395468" class="uri">https://doi.org/10.1177/09544054251395468</a></li>
+<li>Gan, Z. L., Musa, S. N., &amp; Yap, H. J. (2023). A review of the high-mix, low-volume manufacturing industry. <em>Applied Sciences</em>, 13(3), 1687. <a href="https://doi.org/10.3390/app13031687" class="uri">https://doi.org/10.3390/app13031687</a></li>
+<li>Gan, Z. L., Musa, S. N., Yap, H. J., Liu, C., &amp; Xu, Y. (2022). A conceptual framework of adaptive AR-based digital guidance system for high-mix low-volume manual assembly. <em>2022 27th International Conference on Automation and Computing (ICAC)</em>, 1–5. <a href="https://doi.org/10.1109/ICAC57885.2022.9909408" class="uri">https://doi.org/10.1109/ICAC57885.2022.9909408</a></li>
+</ul>
+<hr>
+</section>
+<section id="technical-stack" class="level2">
+<h2 class="anchored" data-anchor-id="technical-stack">Technical Stack</h2>
+<ul>
+<li><strong>Statistical &amp; Reproducible Research:</strong> R (<code>lme4</code>, <code>lmerTest</code>, <code>ARTool</code>, <code>simr</code>, <code>tidyverse</code>), Quarto, Git/GitHub</li>
+<li><strong>AI &amp; Knowledge Representation:</strong> Python, Knowledge Graph Embeddings, OWL 2, Protégé, SWRL</li>
+<li><strong>Spatial Computing &amp; Prototyping:</strong> C#, Unity3D, Vuforia SDK, Microsoft HoloLens 2</li>
+</ul>
+<hr>
+</section>
+<section id="connect" class="level2">
+<h2 class="anchored" data-anchor-id="connect">Connect</h2>
+<ul>
+<li><strong>GitHub:</strong> <a href="https://github.com/Zeelng">github.com/Zeelng</a></li>
+<li><strong>ORCID:</strong> <a href="https://orcid.org/0000-0002-9723-0552">orcid.org/0000-0002-9723-0552</a></li>
+</ul>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

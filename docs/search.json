@@ -35,25 +35,18 @@
     "text": "3. Longitudinal Perceived Workload (NASA-TLX)\nThe same random-intercept mixed-effects specification is applied to per-session NASA-TLX scores to evaluate baseline cognitive workload and its rate of reduction across practice.\n\n\nCode\nm_tlx &lt;- lmer(\n  nasa_tlx ~ ln_session * method + product + (1 | participant),\n  data = df,\n  REML = TRUE\n)\n\ntidy(m_tlx, effects = \"fixed\", conf.int = TRUE) |&gt;\n  select(term, estimate, std.error, df, statistic, p.value, conf.low, conf.high) |&gt;\n  kable(\n    digits = 3,\n    col.names = c(\"Term\", \"Estimate\", \"SE\", \"df\", \"t\", \"p-value\", \"95% CI Low\", \"95% CI High\"),\n    caption = \"Fixed effects of the linear mixed-effects model for longitudinal NASA-TLX workload.\"\n  )\n\n\n\nFixed effects of the linear mixed-effects model for longitudinal NASA-TLX workload.\n\n\n\n\n\n\n\n\n\n\n\n\nTerm\nEstimate\nSE\ndf\nt\np-value\n95% CI Low\n95% CI High\n\n\n\n\n(Intercept)\n29.116\n1.624\n70.514\n17.927\n0.000\n25.878\n32.355\n\n\nln_session\n-1.904\n1.755\n68.979\n-1.085\n0.282\n-5.406\n1.598\n\n\nmethodHMD\n1.039\n1.937\n73.426\n0.536\n0.593\n-2.822\n4.900\n\n\nmethodMultiMode\n-3.625\n1.937\n73.426\n-1.871\n0.065\n-7.486\n0.235\n\n\nproductPhone\n-4.578\n0.919\n68.979\n-4.979\n0.000\n-6.412\n-2.744\n\n\nln_session:methodHMD\n-1.353\n2.483\n68.979\n-0.545\n0.587\n-6.306\n3.599\n\n\nln_session:methodMultiMode\n-1.690\n2.483\n68.979\n-0.681\n0.498\n-6.643\n3.262\n\n\n\n\n\n\nObserved Workload Trajectories\n\n\nCode\nsummary_tlx &lt;- df |&gt;\n  group_by(product, method, session) |&gt;\n  summarise(\n    mean_tlx = mean(nasa_tlx),\n    se_tlx   = sd(nasa_tlx) / sqrt(n()),\n    .groups  = \"drop\"\n  )\n\nggplot(df, aes(x = session, y = nasa_tlx, color = method)) +\n  geom_line(\n    aes(group = interaction(participant, method)),\n    alpha = 0.25, linewidth = 0.6\n  ) +\n  geom_ribbon(\n    data = summary_tlx,\n    aes(\n      x = session,\n      ymin = mean_tlx - se_tlx,\n      ymax = mean_tlx + se_tlx,\n      fill = method\n    ),\n    inherit.aes = FALSE,\n    alpha = 0.15\n  ) +\n  geom_line(\n    data = summary_tlx,\n    aes(y = mean_tlx),\n    linewidth = 1.2\n  ) +\n  geom_point(\n    data = summary_tlx,\n    aes(y = mean_tlx),\n    size = 2.6\n  ) +\n  facet_wrap(~ product) +\n  scale_x_continuous(breaks = 1:3) +\n  scale_color_manual(values = method_palette) +\n  scale_fill_manual(values = method_palette) +\n  labs(\n    title = \"NASA-TLX Perceived Workload Across Repeated Sessions\",\n    subtitle = \"Bold lines show group means (±1 SE); faint lines show individual participants\",\n    x = \"Session\",\n    y = \"NASA-TLX Score\",\n    color = \"Instruction Method\",\n    fill = \"Instruction Method\"\n  ) +\n  theme(legend.position = \"bottom\")"
   },
   {
-    "objectID": "index.html#planned-extensions-week-2",
-    "href": "index.html#planned-extensions-week-2",
+    "objectID": "index.html#planned-extensions",
+    "href": "index.html#planned-extensions",
     "title": "Adaptive AR Work Instructions: Longitudinal Learning & Cognitive Workload",
-    "section": "4. Planned Extensions (Week 2)",
-    "text": "4. Planned Extensions (Week 2)\n\nSimulation-based power analysis (simr): Estimate the sample size required to confirm the observed learning-slope interaction effects at \\(80\\%\\) power.\nMultiple-comparison control: Apply Holm-Bonferroni / FDR adjustments and Aligned Rank Transform (ARTool) non-parametric tests to the post-experiment NASA-TLX subscales and usability ratings.\nError-count modelling: Fit a Generalized Linear Mixed-Effects Model (Poisson / Negative Binomial) to discrete step error counts."
+    "section": "4. Planned Extensions",
+    "text": "4. Planned Extensions\n\nSimulation-based power analysis (simr): Estimate the sample size required to confirm the observed learning-slope interaction effects at \\(80\\%\\) power.\nMultiple-comparison control: Apply Holm-Bonferroni / FDR adjustments and Aligned Rank Transform (ARTool) non-parametric tests to the post-experiment NASA-TLX subscales and usability ratings.\nError-count modelling: Fit a Generalized Linear Mixed-Effects Model (Poisson / Negative Binomial) to discrete step error counts."
   },
   {
     "objectID": "about.html",
     "href": "about.html",
     "title": "About",
     "section": "",
-    "text": "About this site\n\n1 + 1\n\n[1] 2"
-  },
-  {
-    "objectID": "index.html#planned-extensions",
-    "href": "index.html#planned-extensions",
-    "title": "Adaptive AR Work Instructions: Longitudinal Learning & Cognitive Workload",
-    "section": "4. Planned Extensions",
-    "text": "4. Planned Extensions\n\nSimulation-based power analysis (simr): Estimate the sample size required to confirm the observed learning-slope interaction effects at \\(80\\%\\) power.\nMultiple-comparison control: Apply Holm-Bonferroni / FDR adjustments and Aligned Rank Transform (ARTool) non-parametric tests to the post-experiment NASA-TLX subscales and usability ratings.\nError-count modelling: Fit a Generalized Linear Mixed-Effects Model (Poisson / Negative Binomial) to discrete step error counts."
+    "text": "I a doctoral researcher in Systems Engineering and Manufacturing at the Faculty of Engineering, Universiti Malaya. My research sits at the intersection of Human Factors, Augmented Reality (AR), and Ontology-Driven Machine Learning, focusing on adaptive digital guidance systems that account for task complexity and operator cognitive workload in complex operational environments."
   },
   {
     "objectID": "about.html#researcher-profile",
