@@ -79,4 +79,4 @@ This repository evaluates how three digital work instruction formats affect oper
 
   \## Author
 
-  **Z.L. Gan** — Doctoral Researcher in Systems Engineering & Manufacturing, Faculty of Engineering, Universiti Malaya. \`\`\`\`\[cite: 5, 11\]
+  **Z.L. Gan** — Doctoral Researcher in Systems Engineering & Manufacturing, Faculty of Engineering, Universiti Malaya. 
